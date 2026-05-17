@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MedEx Twin AI</title>
+    <meta
+      name="description"
+      content="AI-driven digital twin healthcare platform for personalized assessment, diagnosis visualization, treatment planning, and doctor booking."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar" aria-label="Primary navigation">
+        <a class="brand" href="#home" aria-label="MedEx Twin AI home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 42 42" role="img">
+              <circle cx="21" cy="21" r="21"></circle>
+              <path
+                d="M20.8 9.2c1.7 0 3 1.3 3 3v4.1l3.6-2.1c1.5-.9 3.3-.3 4.1 1.1.8 1.5.3 3.3-1.1 4.1l-3.6 2.1 3.6 2.1c1.5.8 2 2.7 1.1 4.1-.8 1.5-2.7 2-4.1 1.1l-3.6-2.1v4.1c0 1.7-1.3 3-3 3s-3-1.3-3-3v-4.1l-3.6 2.1c-1.5.9-3.3.3-4.1-1.1-.8-1.5-.3-3.3 1.1-4.1l3.6-2.1-3.6-2.1c-1.5-.8-2-2.7-1.1-4.1.8-1.5 2.7-2 4.1-1.1l3.6 2.1v-4.1c0-1.7 1.3-3 3-3Z"
+              ></path>
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <strong>MedEx Twin</strong>
+            <small>AI</small>
+          </span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Dashboard sections">
+          <a href="#home" data-nav="home">Home</a>
+          <a href="#overview" data-nav="overview">Overview</a>
+          <a href="#imaging" data-nav="imaging">Imaging</a>
+          <a href="#labs" data-nav="labs">Labs</a>
+          <a href="#heart" data-nav="heart">Heart</a>
+          <a href="#brain" data-nav="brain">Brain</a>
+          <a href="#lungs" data-nav="lungs">Lungs</a>
+          <a href="#digestive" data-nav="digestive">Digestive</a>
+          <a href="#cancer" data-nav="cancer">Cancer</a>
+          <a href="#hormones" data-nav="hormones">Hormones</a>
+        </nav>
+
+        <div class="top-actions">
+          <button class="icon-button menu-toggle" type="button" aria-label="Open menu">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16"></path>
+            </svg>
+          </button>
+          <button class="icon-button" type="button" aria-label="Notifications">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+              <path d="M13.7 21a2 2 0 0 1-3.4 0"></path>
+            </svg>
+          </button>
+          <button class="icon-button theme-toggle" type="button" aria-label="Toggle theme">
+            <svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+            </svg>
+            <svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 14.2A7.8 7.8 0 0 1 9.8 4a8.4 8.4 0 1 0 10.2 10.2Z"></path>
+            </svg>
+          </button>
+          <button class="icon-button" type="button" aria-label="Settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"></path>
+              <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 19.4 9a1.7 1.7 0 0 0 1.5 1h.1a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.4 1Z"></path>
+            </svg>
+          </button>
+          <a class="avatar" href="#profile" aria-label="Open profile">
+            <span>RG</span>
+          </a>
+        </div>
+      </header>
+
+      <aside class="mobile-menu" aria-label="Mobile navigation">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#overview" data-nav="overview">Overview</a>
+        <a href="#imaging" data-nav="imaging">Imaging</a>
+        <a href="#labs" data-nav="labs">Labs</a>
+        <a href="#heart" data-nav="heart">Heart</a>
+        <a href="#brain" data-nav="brain">Brain</a>
+        <a href="#lungs" data-nav="lungs">Lungs</a>
+        <a href="#digestive" data-nav="digestive">Digestive</a>
+        <a href="#cancer" data-nav="cancer">Cancer</a>
+        <a href="#hormones" data-nav="hormones">Hormones</a>
+        <a href="#doctors" data-nav="doctors">Doctors</a>
+        <a href="#admin" data-nav="admin">Admin</a>
+      </aside>
+
+      <main id="app" tabindex="-1">
+        <section id="home" class="page landing-page" data-page>
+          <div class="hero-section">
+            <div class="hero-copy">
+              <p class="eyebrow">AI digital twin healthcare</p>
+              <h1>MedEx Twin AI</h1>
+              <p class="hero-subtitle">
+                A premium clinical console for symptom intake, 3D diagnosis visualization,
+                personalized treatment plans, and verified doctor booking.
+              </p>
+              <div class="hero-actions">
+                <a class="primary-button" href="#overview">Start Free Assessment</a>
+                <a class="secondary-button" href="#diagnosis">Explore Demo</a>
+              </div>
+              <div class="hero-metrics" aria-label="Platform metrics">
+                <span><strong>92%</strong> assessment completion</span>
+                <span><strong>14 min</strong> median triage time</span>
+                <span><strong>4.9</strong> doctor rating</span>
+              </div>
+            </div>
+            <div class="hero-visual">
+              <div class="hero-model-card">
+                <div class="mini-console-top">
+                  <span></span><span></span><span></span>
+                </div>
+                <div class="human-stage mini-stage" aria-hidden="true">
+                  <div class="scan-ring ring-one"></div>
+                  <div class="scan-ring ring-two"></div>
+                  <div class="body-shadow"></div>
+                  <div class="hotspot shoulder-hotspot"></div>
+                  <div class="hotspot heart-hotspot"></div>
+                </div>
+                <div class="hero-diagnosis glass-panel">
+                  <span>Left shoulder</span>
+                  <strong>Rotator cuff strain risk</strong>
+                  <meter min="0" max="100" value="84">84%</meter>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <section class="landing-band">
+            <div class="section-heading">
+              <p class="eyebrow">Clinical workflow</p>
+              <h2>From first symptom to booked specialist</h2>
+            </div>
+            <div class="steps-grid">
+              <article>
+                <span>01</span>
+                <h3>Intake</h3>
+                <p>Photos, symptoms, history, medication, allergies, and lifestyle context.</p>
+              </article>
+              <article>
+                <span>02</span>
+                <h3>Assessment</h3>
+                <p>Conversational AI extracts signals and asks focused follow-up questions.</p>
+              </article>
+              <article>
+                <span>03</span>
+                <h3>Diagnosis</h3>
+                <p>Potential problem areas are mapped on a human digital twin.</p>
+              </article>
+              <article>
+                <span>04</span>
+                <h3>Treatment</h3>
+                <p>Personal plan, doctor matches, appointments, reports, and follow-ups.</p>
+              </article>
+            </div>
+          </section>
+
+          <section class="preview-band">
+            <div class="dashboard-preview">
+              <div class="preview-left">
+                <h2>One interface for patient, doctor, and admin work.</h2>
+                <p>
+                  The dashboard mirrors modern medical imaging software: dense, calm, and
+                  optimized for scanning. Light and dark mode use the same layout proportions.
+                </p>
+                <div class="module-chips">
+                  <a href="#imaging">MRI</a>
+                  <a href="#labs">Labs</a>
+                  <a href="#heart">ECG</a>
+                  <a href="#brain">Brain</a>
+                  <a href="#lungs">Lungs</a>
+                  <a href="#cancer">Cancer</a>
+                </div>
+              </div>
+              <div class="preview-right">
+                <div class="organ-grid">
+                  <article>
+                    <strong>AI Assessment</strong>
+                    <span>Confidence 88%</span>
+                  </article>
+                  <article>
+                    <strong>Verified Doctors</strong>
+                    <span>182 specialists</span>
+                  </article>
+                  <article>
+                    <strong>Treatment Plan</strong>
+                    <span>7 day follow-up</span>
+                  </article>
+                  <article>
+                    <strong>Reports</strong>
+                    <span>12 uploaded</span>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="landing-band">
+            <div class="section-heading">
+              <p class="eyebrow">Verified network</p>
+              <h2>Doctors matched by specialty, availability, rating, and fee.</h2>
+            </div>
+            <div class="doctor-strip" id="landing-doctors"></div>
+          </section>
+
+          <section class="pricing-faq-grid">
+            <div class="pricing-card">
+              <p class="eyebrow">Pricing</p>
+              <h2>Starter</h2>
+              <p class="price">$19<span>/month</span></p>
+              <ul>
+                <li>Unlimited assessments</li>
+                <li>Digital twin visualization</li>
+                <li>Report history</li>
+                <li>Priority doctor matching</li>
+              </ul>
+              <a class="primary-button" href="#auth">Create account</a>
+            </div>
+            <div class="faq-card">
+              <p class="eyebrow">FAQ</p>
+              <details open>
+                <summary>Is this a final medical diagnosis?</summary>
+                <p>No. MedEx Twin AI is assistive and must be reviewed by a licensed doctor.</p>
+              </details>
+              <details>
+                <summary>Can doctors review AI findings?</summary>
+                <p>Yes. Doctors see the intake, AI summary, scans, notes, and follow-up history.</p>
+              </details>
+              <details>
+                <summary>Does the app support dark mode?</summary>
+                <p>Yes. Theme choice is instant and stored locally.</p>
+              </details>
+            </div>
+          </section>
+
+          <section class="cta-band">
+            <div>
+              <p class="eyebrow">Build the digital front door</p>
+              <h2>Start with the assessment console, then scale into full telehealth.</h2>
+            </div>
+            <a class="primary-button" href="#overview">Open dashboard</a>
+          </section>
+        </section>
+
+        <section id="overview" class="page dashboard-page" data-page>
+          <div class="clinical-layout">
+            <aside class="left-stack" aria-label="Patient summary">
+              <article class="glass-card patient-card">
+                <div class="card-title-row">
+                  <h2>Patient</h2>
+                  <a class="tiny-icon" href="#profile" aria-label="Open patient profile">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg>
+                  </a>
+                </div>
+                <div class="patient-line">
+                  <div class="patient-photo"></div>
+                  <div>
+                    <h3>Ruben George</h3>
+                    <p>Male</p>
+                  </div>
+                </div>
+                <div class="metric-grid">
+                  <div><span>Age</span><strong>36 years</strong></div>
+                  <div><span>Weight</span><strong>82 kg</strong></div>
+                  <div><span>Height</span><strong>182 cm</strong></div>
+                  <div><span>Blood</span><strong>O+</strong></div>
+                </div>
+              </article>
+
+              <article class="glass-card appointments-card">
+                <div class="card-title-row">
+                  <h2>Appointments</h2>
+                  <a class="tiny-icon" href="#appointments" aria-label="Open appointments">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg>
+                  </a>
+                </div>
+                <div class="appointment-list">
+                  <button class="appointment active" type="button">
+                    <span class="doctor-face small"></span>
+                    <span><small>November 9, 2024</small><strong>Left shoulder injury</strong></span>
+                  </button>
+                  <button class="appointment" type="button">
+                    <span class="doctor-face muted"></span>
+                    <span><small>Sep 17, 2024</small><strong>Routine check</strong></span>
+                  </button>
+                  <button class="appointment" type="button">
+                    <span class="doctor-face muted alt"></span>
+                    <span><small>Mar 20, 2024</small><strong>Routine check</strong></span>
+                  </button>
+                </div>
+              </article>
+
+              <article class="glass-card labs-card">
+                <div class="card-title-row">
+                  <h2>Latest blood test</h2>
+                  <a class="tiny-icon" href="#labs" aria-label="Open latest blood test">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg>
+                  </a>
+                </div>
+                <div class="blood-grid">
+                  <div><span>CRP</span><strong>1.8 mg/L</strong><small>Slightly elevated</small></div>
+                  <div><span>WBC</span><strong>8,500/uL</strong><small>No infection</small></div>
+                  <div><span>ESR</span><strong>12 mm/hr</strong><small>No issues</small></div>
+                  <div><span>HGB</span><strong>15.1 g/dL</strong><small>No anemia</small></div>
+                </div>
+                <div class="doctor-meta">
+                  <span class="doctor-face tiny"></span>
+                  <strong>Dr. Charlie Madsen</strong>
+                  <time>November 9, 2024</time>
+                </div>
+              </article>
+            </aside>
+
+            <section class="center-stage">
+              <div class="process-tabs" role="tablist" aria-label="Assessment process">
+                <a href="#intake" data-process="intake">Intake</a>
+                <a href="#assessment" data-process="assessment">Assessment</a>
+                <a href="#diagnosis" data-process="diagnosis" class="active">Diagnosis</a>
+                <a href="#treatment" data-process="treatment">Treatment Plan</a>
+              </div>
+              <button class="floating-control expand" type="button" aria-label="Expand viewer">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 3 6 0v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg>
+              </button>
+              <div class="viewer-tools right-tools" aria-label="Diagnostic tools">
+                <button type="button" aria-label="Stethoscope">
+                  <svg viewBox="0 0 24 24"><path d="M6 3v5a5 5 0 0 0 10 0V3M8 3H4M18 3h-4M11 16v1a4 4 0 0 0 8 0v-3"></path><circle cx="19" cy="10" r="2"></circle></svg>
+                </button>
+                <button type="button" aria-label="Reports">
+                  <svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7zM15 3v5h4M10 13h6M10 17h4"></path></svg>
+                </button>
+                <button type="button" aria-label="Target" class="tool-main">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"></circle><circle cx="12" cy="12" r="2"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path></svg>
+                </button>
+                <button type="button" aria-label="Share">
+                  <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.6 10.7 6.8-4.4M8.6 13.3l6.8 4.4"></path></svg>
+                </button>
+              </div>
+              <div class="zoom-tools" aria-label="Zoom controls">
+                <button type="button" aria-label="Zoom in">
+                  <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M11 8v6M8 11h6M16.5 16.5 21 21"></path></svg>
+                </button>
+                <button type="button" aria-label="Zoom out">
+                  <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M8 11h6M16.5 16.5 21 21"></path></svg>
+                </button>
+              </div>
+
+              <div class="human-stage dashboard-stage" aria-label="Interactive 3D diagnosis viewer">
+                <div class="scan-column"></div>
+                <div class="body-shadow"></div>
+                <svg class="anatomy-model" viewBox="0 0 560 780" role="img" aria-label="Anatomical human torso with left shoulder highlighted">
+                  <defs>
+                    <linearGradient id="skinMuscle" x1="0" x2="1" y1="0" y2="1">
+                        <stop offset="0" stop-color="#f0b6a8"></stop>
+                        <stop offset=".42" stop-color="#b65d55"></stop>
+                        <stop offset=".82" stop-color="#8f3c3b"></stop>
+                      </linearGradient>
+                      <linearGradient id="deepMuscle" x1="0" x2="1">
+                        <stop offset="0" stop-color="#ffe2dc"></stop>
+                        <stop offset=".35" stop-color="#c47168"></stop>
+                        <stop offset="1" stop-color="#742b31"></stop>
+                      </linearGradient>
+                      <linearGradient id="bone" x1="0" x2="1">
+                        <stop offset="0" stop-color="#fffefa"></stop>
+                        <stop offset=".55" stop-color="#f2eee2"></stop>
+                        <stop offset="1" stop-color="#bfb7a6"></stop>
+                      </linearGradient>
+                      <linearGradient id="highlight" x1="0" x2="1">
+                        <stop offset="0" stop-color="#ff7a64"></stop>
+                        <stop offset=".45" stop-color="#ff1f1f"></stop>
+                        <stop offset="1" stop-color="#9d1014"></stop>
+                      </linearGradient>
+                      <filter id="softBodyShadow" x="-20%" y="-20%" width="140%" height="150%">
+                        <feDropShadow dx="0" dy="22" stdDeviation="18" flood-color="#101723" flood-opacity=".25"></feDropShadow>
+                      </filter>
+                    <radialGradient id="faceShade" cx=".45" cy=".34" r=".7">
+                      <stop offset="0" stop-color="#ffd8cb"></stop>
+                      <stop offset=".58" stop-color="#c07368"></stop>
+                      <stop offset="1" stop-color="#6a3035"></stop>
+                    </radialGradient>
+                  </defs>
+                  <g filter="url(#softBodyShadow)">
+                    <path class="neck" d="M226 40c34-14 77-12 109 3l-9 104H236L226 40Z"></path>
+                    <path class="jaw" d="M218 0c20 16 77 19 116 9 8 13 3 32-8 43-28 24-77 25-103 0-12-11-17-36-5-52Z"></path>
+                    <path class="torso-base" d="M138 158c54-41 239-42 290 0 17 38 32 101 30 169-1 61-31 154-43 236-5 37 8 86-19 122-27 36-92 55-118 56-31-2-93-22-117-59-25-38-11-82-18-119-13-72-43-174-44-235-1-70 21-139 39-170Z"></path>
+                    <path class="left-arm" d="M122 176c-43 27-68 84-78 151-12 85-6 190 6 256 5 28 13 51 30 56 16 5 29-11 31-36 10-96 36-199 57-288 12-48 10-90-46-139Z"></path>
+                    <path class="right-arm" d="M438 176c43 27 68 84 78 151 12 85 6 190-6 256-5 28-13 51-30 56-16 5-29-11-31-36-10-96-36-199-57-288-12-48-10-90 46-139Z"></path>
+                    <path class="left-pec" d="M145 184c45-48 110-49 133-8-18 58-62 87-134 70-17-4-25-40 1-62Z"></path>
+                    <path class="right-pec" d="M415 184c-45-48-110-49-133-8 18 58 62 87 134 70 17-4 25-40-1-62Z"></path>
+                    <path class="sternum" d="M267 165c8-6 20-6 28 0 3 118 3 237 0 357-6 16-21 16-28 0-3-120-3-239 0-357Z"></path>
+                    <path class="rib rib-1" d="M265 249c-42 12-77 16-118 4 23 26 65 35 118 31Z"></path>
+                    <path class="rib rib-2" d="M296 249c42 12 77 16 118 4-23 26-65 35-118 31Z"></path>
+                    <path class="rib rib-3" d="M265 316c-43 11-78 9-117-4 22 31 68 48 117 41Z"></path>
+                    <path class="rib rib-4" d="M296 316c43 11 78 9 117-4-22 31-68 48-117 41Z"></path>
+                    <path class="abdomen left" d="M215 371c24-14 45-6 49 17v58c-22 14-53 9-66-16 2-24 6-44 17-59Z"></path>
+                    <path class="abdomen right" d="M347 371c-24-14-45-6-49 17v58c22 14 53 9 66-16-2-24-6-44-17-59Z"></path>
+                    <path class="abdomen left lower" d="M205 458c24-12 49-4 59 17v69c-31 12-57 4-74-18 2-27 6-49 15-68Z"></path>
+                    <path class="abdomen right lower" d="M357 458c-24-12-49-4-59 17v69c31 12 57 4 74-18-2-27-6-49-15-68Z"></path>
+                    <path class="pelvis" d="M174 594c36 22 68 36 107 36s71-14 107-36c-6 41-38 86-107 103-69-17-101-62-107-103Z"></path>
+                    <path class="clavicle left" d="M156 163c34-11 72-13 111 4-37 19-72 22-111 11Z"></path>
+                    <path class="clavicle right" d="M405 163c-34-11-72-13-111 4 37 19 72 22 111 11Z"></path>
+                    <path class="shoulder-highlight" d="M406 169c42 6 65 36 72 79-11 42-33 74-73 89-31-32-34-116 1-168Z"></path>
+                    <path class="shoulder-normal" d="M154 169c-42 6-65 36-72 79 11 42 33 74 73 89 31-32 34-116-1-168Z"></path>
+                    <path class="deltoid left" d="M91 255c28 29 41 65 38 106-25-6-49-28-66-59 4-19 13-35 28-47Z"></path>
+                    <path class="deltoid right" d="M469 255c-28 29-41 65-38 106 25-6 49-28 66-59-4-19-13-35-28-47Z"></path>
+                    <path class="vein left-a" d="M74 331c36 49 38 112 22 183M108 366c-25 55-34 106-16 160M141 288c-28 82-43 150-45 236"></path>
+                    <path class="vein right-a" d="M486 331c-36 49-38 112-22 183M452 366c25 55 34 106 16 160M419 288c28 82 43 150 45 236"></path>
+                    <path class="muscle-line" d="M181 205c28 25 57 37 86 35M379 205c-28 25-57 37-86 35M201 417h64M296 417h64M197 502h67M296 502h67M232 106c33 22 66 23 98 0"></path>
+                  </g>
+                </svg>
+                <div class="anatomy-label label-shoulder">
+                  <span></span>
+                  Left shoulder
+                </div>
+              </div>
+            </section>
+
+            <aside class="right-panel glass-card" aria-label="Diagnosis details">
+              <div class="diagnosis-header">
+                <h2>Left shoulder</h2>
+                <button class="tiny-icon" type="button" aria-label="Close panel">
+                  <svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+                </button>
+              </div>
+              <article class="result-card">
+                <div class="result-title-row">
+                  <h3>X-ray results</h3>
+                  <span>
+                    <svg viewBox="0 0 24 24"><path d="M12 17v-6M9 14l3 3 3-3M19 21H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h4l2-2h2l2 2h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2Z"></path></svg>
+                  </span>
+                </div>
+                <p>
+                  No fracture or dislocation. Soft tissue swelling suggests rotator cuff
+                  strain. MRI recommended if symptoms persist.
+                </p>
+                <div class="scan-row">
+                  <span class="scan-thumb scan-one"></span>
+                  <span class="scan-thumb scan-two"></span>
+                  <span class="scan-thumb scan-three"></span>
+                  <span class="scan-thumb scan-four"></span>
+                  <span class="scan-thumb scan-five"></span>
+                </div>
+                <div class="doctor-meta">
+                  <span class="doctor-face tiny"></span>
+                  <strong>Dr. Jakob Carder</strong>
+                  <time>November 9, 2024</time>
+                </div>
+              </article>
+
+              <article class="result-card complaint-card">
+                <div class="result-title-row">
+                  <h3>Complaint details</h3>
+                  <span>...</span>
+                </div>
+                <dl>
+                  <div>
+                    <dt>Primary complaint</dt>
+                    <dd>Started 2 days ago after a fall during a basketball game.</dd>
+                  </div>
+                  <div>
+                    <dt>Prior injuries</dt>
+                    <dd>Strained right shoulder in July 2022.</dd>
+                  </div>
+                  <div>
+                    <dt>Activity</dt>
+                    <dd>Regular basketball player, prone to high-impact injuries.</dd>
+                  </div>
+                </dl>
+                <div class="severity-row">
+                  <div>
+                    <strong>Severity</strong>
+                    <span>6 / 10</span>
+                  </div>
+                  <div class="severity-bars" aria-label="Severity 6 out of 10">
+                    <span class="fill"></span><span class="fill"></span><span class="fill"></span><span class="fill"></span><span class="fill"></span><span class="fill"></span><span class="fill"></span><span class="fill"></span><span class="fill"></span><span class="fill"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                </div>
+                <div class="doctor-meta">
+                  <span class="doctor-face tiny alt"></span>
+                  <strong>Dr. Charlie Madsen</strong>
+                  <time>November 9, 2024</time>
+                </div>
+              </article>
+              <a class="add-entry" href="#assessment">
+                <span>+</span>
+                Add entry
+              </a>
+            </aside>
+          </div>
+        </section>
+
+        <section id="module" class="page dashboard-page module-page" data-page>
+          <div class="clinical-layout module-layout">
+            <aside class="left-stack">
+              <article class="glass-card">
+                <div class="card-title-row">
+                  <h2 id="module-left-title">Patient</h2>
+                  <span class="status-pill">Live</span>
+                </div>
+                <div id="module-stats" class="module-stats"></div>
+              </article>
+              <article class="glass-card">
+                <div class="card-title-row">
+                  <h2>Recent events</h2>
+                  <a class="tiny-icon" href="#reports" aria-label="Open reports">
+                    <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"></path></svg>
+                  </a>
+                </div>
+                <div id="module-events" class="event-list"></div>
+              </article>
+            </aside>
+            <section class="center-stage module-center">
+              <div class="process-tabs compact-tabs" id="module-tabs"></div>
+              <div id="module-main"></div>
+            </section>
+            <aside class="right-panel glass-card">
+              <div class="diagnosis-header">
+                <h2 id="module-title">Module</h2>
+                <span class="status-pill" id="module-status">Stable</span>
+              </div>
+              <div id="module-panel"></div>
+            </aside>
+          </div>
+        </section>
+
+        <section id="workflow" class="page dashboard-page workflow-page" data-page>
+          <div class="clinical-layout module-layout">
+            <aside class="left-stack">
+              <article class="glass-card patient-card">
+                <div class="card-title-row">
+                  <h2>Assessment file</h2>
+                  <span class="status-pill">Draft</span>
+                </div>
+                <div class="workflow-progress">
+                  <span style="--progress: 25%"></span>
+                </div>
+                <p class="muted-copy">Ruben George, shoulder injury, started November 9, 2024.</p>
+              </article>
+              <article class="glass-card">
+                <div class="card-title-row">
+                  <h2>Required data</h2>
+                </div>
+                <ul class="check-list">
+                  <li class="done">Front, side, back photos</li>
+                  <li class="done">Medical history</li>
+                  <li class="done">Medication and allergies</li>
+                  <li>Doctor review</li>
+                </ul>
+              </article>
+            </aside>
+            <section class="center-stage workflow-center">
+              <div class="process-tabs" role="tablist" aria-label="Workflow steps">
+                <a href="#intake" data-process="intake">Intake</a>
+                <a href="#assessment" data-process="assessment">Assessment</a>
+                <a href="#diagnosis" data-process="diagnosis">Diagnosis</a>
+                <a href="#treatment" data-process="treatment">Treatment Plan</a>
+              </div>
+              <div id="workflow-content"></div>
+            </section>
+            <aside class="right-panel glass-card">
+              <div class="diagnosis-header">
+                <h2 id="workflow-title">Intake</h2>
+                <span class="status-pill">AI ready</span>
+              </div>
+              <div id="workflow-panel"></div>
+            </aside>
+          </div>
+        </section>
+
+        <section id="auth" class="page auth-page" data-page>
+          <div class="auth-grid">
+            <div class="auth-visual">
+              <p class="eyebrow">Secure access</p>
+              <h1>Start your clinical twin profile.</h1>
+              <p>
+                Patient and doctor flows use separate role paths, Clerk-ready session
+                assumptions, and a healthcare consent-first onboarding model.
+              </p>
+              <div class="auth-status-row">
+                <span>RBAC</span>
+                <span>MFA optional</span>
+                <span>Audit logs</span>
+              </div>
+            </div>
+            <div class="auth-card glass-card">
+              <div class="segmented-control" role="tablist" aria-label="Auth role">
+                <button class="active" type="button" data-auth-role="patient">Patient</button>
+                <button type="button" data-auth-role="doctor">Doctor</button>
+              </div>
+              <form class="auth-form">
+                <label>
+                  Full Name
+                  <input type="text" placeholder="Ruben George" autocomplete="name" />
+                </label>
+                <label>
+                  Email
+                  <input type="email" placeholder="ruben@example.com" autocomplete="email" />
+                </label>
+                <label>
+                  Password
+                  <input type="password" placeholder="Minimum 8 characters" autocomplete="new-password" />
+                </label>
+                <label>
+                  Confirm Password
+                  <input type="password" placeholder="Repeat password" autocomplete="new-password" />
+                </label>
+                <label class="check-row">
+                  <input type="checkbox" />
+                  <span>I agree to consent, privacy, and terms.</span>
+                </label>
+                <button class="primary-button full-width" type="button">Create secure account</button>
+                <div class="social-row">
+                  <button type="button">Google</button>
+                  <button type="button">Apple</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <section id="doctors" class="page directory-page" data-page>
+          <div class="directory-layout">
+            <aside class="filter-panel glass-card">
+              <h2>Doctor Marketplace</h2>
+              <label>Specialty<select><option>Orthopedics</option><option>Cardiology</option><option>Neurology</option></select></label>
+              <label>Fee<select><option>Any fee</option><option>Under $75</option><option>$75 - $150</option></select></label>
+              <label>Rating<select><option>4.5+</option><option>4.0+</option></select></label>
+              <label>Language<select><option>English</option><option>Hindi</option><option>Spanish</option></select></label>
+              <a class="primary-button full-width" href="#appointments">Book selected</a>
+            </aside>
+            <div class="directory-content">
+              <div class="section-heading inline-heading">
+                <p class="eyebrow">Verified specialists</p>
+                <h1>Matched doctors for shoulder injury</h1>
+              </div>
+              <div class="doctor-grid" id="doctor-grid"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="appointments" class="page booking-page" data-page>
+          <div class="booking-layout">
+            <div class="booking-main glass-card">
+              <div class="section-heading inline-heading">
+                <p class="eyebrow">Appointment booking</p>
+                <h1>Choose consultation slot</h1>
+              </div>
+              <div class="booking-steps">
+                <span class="active">Doctor</span>
+                <span class="active">Slot</span>
+                <span>Payment</span>
+                <span>Confirm</span>
+              </div>
+              <div class="slot-grid">
+                <button type="button">09:00 AM</button>
+                <button type="button" class="active">10:30 AM</button>
+                <button type="button">12:00 PM</button>
+                <button type="button">02:30 PM</button>
+                <button type="button">04:00 PM</button>
+                <button type="button">06:15 PM</button>
+              </div>
+              <div class="payment-box">
+                <strong>Secure checkout</strong>
+                <span>$89 consultation + $8 platform fee</span>
+              </div>
+              <button class="primary-button" type="button">Confirm booking</button>
+            </div>
+            <aside class="right-panel glass-card">
+              <div class="diagnosis-header">
+                <h2>Dr. Maya Patel</h2>
+                <span class="status-pill">Available</span>
+              </div>
+              <p class="muted-copy">Orthopedic surgeon, 12 years experience, online visit.</p>
+              <div class="doctor-score-grid">
+                <div><strong>4.9</strong><span>Rating</span></div>
+                <div><strong>$89</strong><span>Fee</span></div>
+                <div><strong>14k</strong><span>Patients</span></div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section id="doctor" class="page portal-page" data-page>
+          <div class="portal-layout">
+            <aside class="portal-side glass-card">
+              <h2>Doctor Portal</h2>
+              <a class="active" href="#doctor">Dashboard</a>
+              <a href="#doctor">Verification</a>
+              <a href="#doctor">Patients</a>
+              <a href="#doctor">Availability</a>
+              <a href="#doctor">Fees</a>
+              <a href="#doctor">Earnings</a>
+            </aside>
+            <div class="portal-main">
+              <div class="metric-row">
+                <article class="glass-card"><span>Today</span><strong>12</strong><small>Appointments</small></article>
+                <article class="glass-card"><span>Earnings</span><strong>$4,280</strong><small>This month</small></article>
+                <article class="glass-card"><span>Pending</span><strong>8</strong><small>Consultations</small></article>
+                <article class="glass-card"><span>Rating</span><strong>4.9</strong><small>268 reviews</small></article>
+              </div>
+              <div class="wizard-card glass-card">
+                <div class="card-title-row">
+                  <h2>Verification wizard</h2>
+                  <span class="status-pill">Pending Verification</span>
+                </div>
+                <div class="wizard-steps">
+                  <span class="done">Basic information</span>
+                  <span class="done">Document upload</span>
+                  <span>Professional info</span>
+                  <span>Availability</span>
+                  <span>Fee setup</span>
+                </div>
+                <div class="form-grid">
+                  <label>Specialization<input value="Orthopedics" /></label>
+                  <label>Registration number<input value="MED-49381" /></label>
+                  <label>Experience<input value="12 years" /></label>
+                  <label>Consultation fee<input value="$89" /></label>
+                </div>
+                <div class="button-row">
+                  <button class="secondary-button" type="button">Save Draft</button>
+                  <button class="secondary-button" type="button">Skip</button>
+                  <button class="primary-button" type="button">Submit for review</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="admin" class="page portal-page" data-page>
+          <div class="portal-layout">
+            <aside class="portal-side glass-card">
+              <h2>Admin Panel</h2>
+              <a class="active" href="#admin">Overview</a>
+              <a href="#admin">Doctor Verification</a>
+              <a href="#admin">Users</a>
+              <a href="#admin">Appointments</a>
+              <a href="#admin">Revenue</a>
+              <a href="#admin">Analytics</a>
+            </aside>
+            <div class="portal-main">
+              <div class="metric-row">
+                <article class="glass-card"><span>Total patients</span><strong>42,108</strong><small>+12.8%</small></article>
+                <article class="glass-card"><span>Total doctors</span><strong>1,248</strong><small>186 pending</small></article>
+                <article class="glass-card"><span>Revenue</span><strong>$286k</strong><small>This month</small></article>
+                <article class="glass-card"><span>Appointments</span><strong>9,840</strong><small>94% complete</small></article>
+              </div>
+              <div class="verification-table glass-card">
+                <div class="card-title-row">
+                  <h2>Doctor verification queue</h2>
+                  <span class="status-pill">Live</span>
+                </div>
+                <div class="table-row header"><span>Name</span><span>Specialty</span><span>Status</span><span>Action</span></div>
+                <div class="table-row"><span>Dr. Maya Patel</span><span>Orthopedics</span><span>Pending</span><span><button>Approve</button><button>Reject</button></span></div>
+                <div class="table-row"><span>Dr. Noel Kim</span><span>Neurology</span><span>Pending</span><span><button>Approve</button><button>Reject</button></span></div>
+                <div class="table-row"><span>Dr. Sara Noor</span><span>Cardiology</span><span>Reviewed</span><span><button>Open</button></span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="reports" class="page portal-page" data-page>
+          <div class="portal-main single-column">
+            <div class="section-heading inline-heading">
+              <p class="eyebrow">Reports</p>
+              <h1>Progress history and uploads</h1>
+            </div>
+            <div class="report-grid">
+              <article class="glass-card"><h2>Shoulder MRI</h2><p>Uploaded November 9, 2024</p><a href="#imaging">View imaging</a></article>
+              <article class="glass-card"><h2>Blood panel</h2><p>CRP 1.8 mg/L, WBC normal</p><a href="#labs">Compare labs</a></article>
+              <article class="glass-card"><h2>Treatment PDF</h2><p>Follow-up timeline and exercise plan</p><a href="#treatment">Open plan</a></article>
+            </div>
+          </div>
+        </section>
+
+        <section id="profile" class="page portal-page" data-page>
+          <div class="portal-main single-column">
+            <div class="profile-grid">
+              <article class="glass-card">
+                <div class="patient-line">
+                  <div class="patient-photo large"></div>
+                  <div>
+                    <h1>Ruben George</h1>
+                    <p>Patient profile, emergency contact, insurance, and medical basics.</p>
+                  </div>
+                </div>
+              </article>
+              <article class="glass-card form-grid">
+                <label>Date of birth<input value="1988-05-14" /></label>
+                <label>Gender<input value="Male" /></label>
+                <label>Height<input value="182 cm" /></label>
+                <label>Weight<input value="82 kg" /></label>
+                <label>Emergency contact<input value="Anita George, +1 555 0148" /></label>
+                <label>Insurance<input value="Premium care PPO" /></label>
+              </article>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
